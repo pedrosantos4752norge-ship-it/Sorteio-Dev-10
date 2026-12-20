@@ -32,7 +32,7 @@
 <div class="course"><b>Modelagem 3D</b><p>Fundamentos para criar objetos, cenários e personagens.</p></div>
 <div class="course"><b>Projetos completos</b><p>Orientação para desenvolver projetos próprios desde o início.</p></div>
 </div><p class="free">Valor dos cursos: R$ 0,00</p></section>
-<section class="panel"><h2>🕘 Sorteios anteriores</h2><p class="muted">Consulte os resultados que já foram realizados neste navegador.</p><div class="history" id="history"><div class="empty">Nenhum sorteio realizado neste aparelho ainda.</div></div><button class="btn" id="clearHistory" style="margin-top:13px;background:#263650">LIMPAR HISTÓRICO DESTE APARELHO</button><p class="small">O histórico é guardado neste navegador. Se você trocar de aparelho ou limpar os dados do navegador, ele não será transferido.</p></section>
+<section class="panel"><h2>🕘 Sorteios anteriores</h2><p class="muted">Consulte os resultados que já foram realizados neste navegador.</p><div class="history" id="history"><div class="empty">Nenhum sorteio realizado neste aparelho ainda.</div></div><p class="small">O histórico é guardado neste navegador. Se você trocar de aparelho ou limpar os dados do navegador, ele não será transferido.</p></section>
 <section class="panel"><div class="contact"><div><h2>💬 Entre em contato</h2><p class="muted">Dúvidas sobre os cursos ou sobre o resultado? Fale pelo WhatsApp.</p><strong>WhatsApp: (66) 99266-3303</strong></div><a class="wa" href="https://wa.me/5566992663303" target="_blank" rel="noopener">CHAMAR NO WHATSAPP</a></div></section>
 </main>
 <footer class="wrap">SORTEIO DEV 10 · Aprender, criar e desenvolver.</footer>
@@ -49,7 +49,6 @@ function renderHistory(){const items=readHistory();const el=document.getElementB
 function lockIfPlayed(){const items=readHistory();if(items.length){drawButton.disabled=true;drawButton.textContent='PARTICIPAÇÃO JÁ REALIZADA';attemptNote.textContent='Este navegador já realizou um sorteio. O resultado está salvo no histórico abaixo.';const last=items[items.length-1];showResult(last.number,last.won,true)}}
 function showResult(number,won,restored=false){drawNumber.className='draw-number';drawNumber.textContent=number;resultBox.className='result show '+(won?'win':'lose');resultBox.innerHTML=won?'<strong>🎉 VOCÊ GANHOU!</strong><br>O número sorteado foi <strong>'+number+'</strong>, um dos números premiados. Entre em contato pelo WhatsApp para confirmar.':'<strong>Não foi desta vez.</strong><br>O número sorteado foi <strong>'+number+'</strong>. Os números premiados são 4 e 6. Obrigado por participar!';}
 drawButton.addEventListener('click',()=>{if(readHistory().length)return;const number=Math.floor(Math.random()*10)+1;const won=WINNERS.includes(number);const item={number,won,date:new Date().toISOString()};saveHistory([item]);showResult(number,won);drawButton.disabled=true;drawButton.textContent='SORTEIO CONCLUÍDO';attemptNote.textContent='Seu resultado foi salvo neste navegador. Veja o histórico abaixo.';renderHistory()});
-document.getElementById('clearHistory').addEventListener('click',()=>{if(!confirm('Limpar o histórico deste aparelho? Isso não permite um novo sorteio.'))return;renderHistory()});
 renderHistory();lockIfPlayed();
 </script>
 </body></html>
