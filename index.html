@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d1b">
+<title>Sorteio Dev 10 | Uma oportunidade pode começar aqui</title>
+<style>
+:root{--bg:#070b16;--panel:#10182b;--line:#243454;--blue:#48a6ff;--cyan:#63e4ff;--text:#f4f7ff;--muted:#aab6ce;--green:#6df0b2}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#18345d 0,transparent 45%),var(--bg);color:var(--text);font-family:Inter,system-ui,Arial,sans-serif;min-height:100vh}
+.wrap{width:min(100% - 30px,900px);margin:auto}.top{display:flex;justify-content:space-between;align-items:center;padding:22px 0}.brand{font-weight:900;letter-spacing:1.5px}.brand span{color:var(--cyan)}.tag{font-size:12px;color:var(--cyan);border:1px solid #2b6681;border-radius:99px;padding:7px 11px}
+.hero{text-align:center;padding:56px 0 32px}.eyebrow{color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:3px}.hero h1{font-size:clamp(38px,9vw,68px);line-height:1.02;margin:15px 0}.hero h1 em{font-style:normal;color:var(--cyan)}.hero p{color:var(--muted);max-width:600px;margin:0 auto;line-height:1.7}
+.panel{background:linear-gradient(145deg,#121d34,#0d1425);border:1px solid var(--line);border-radius:24px;padding:clamp(18px,4vw,32px);box-shadow:0 18px 70px #0005;margin:25px auto}.panel h2{margin:0 0 8px;font-size:24px}.sub{color:var(--muted);font-size:14px;line-height:1.6;margin:0 0 22px}
+.numbers{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.num{aspect-ratio:1;border:1px solid #304365;background:#0b1324;color:white;border-radius:15px;font-size:clamp(20px,5vw,30px);font-weight:850;cursor:pointer;transition:.18s}.num:hover{transform:translateY(-3px);border-color:var(--cyan)}.num.selected{background:linear-gradient(145deg,#1378c7,#174a88);border-color:#8beaff;box-shadow:0 0 22px #36baff55}.num:disabled{opacity:.45;cursor:not-allowed}
+.action{display:block;width:100%;border:0;border-radius:14px;padding:16px;background:linear-gradient(90deg,#167bd2,#22b8d5);color:white;font-size:16px;font-weight:850;margin-top:20px;cursor:pointer}.action:disabled{opacity:.4;cursor:not-allowed}
+.note{font-size:12px;color:#8e9bb4;line-height:1.55;margin-top:15px}.result{display:none;margin-top:18px;padding:18px;border-radius:14px;background:#0b2030;border:1px solid #2b7181;line-height:1.6}.result.show{display:block}.result.win{background:#10271f;border-color:#287c58}.result strong{color:var(--green)}
+.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.info{padding:17px;border:1px solid var(--line);border-radius:16px;background:#0d1527}.info b{display:block;margin-bottom:7px}.info p{font-size:13px;color:var(--muted);line-height:1.55;margin:0}.footer{text-align:center;color:#7f8ba3;font-size:12px;padding:25px 0 40px}
+a{color:var(--cyan)}@media(max-width:560px){.hero{padding-top:38px}.info-grid{grid-template-columns:1fr}.numbers{gap:8px}.num{border-radius:12px}}
+</style>
+</head>
+<body>
+<header class="wrap top"><div class="brand">SORTEIO <span>DEV 10</span></div><div class="tag">OPORTUNIDADE GRATUITA</div></header>
+<main class="wrap">
+<section class="hero"><div class="eyebrow">SEU PRÓXIMO PASSO COMEÇA AQUI</div><h1>Escolha um número.<br><em>Descubra a oportunidade.</em></h1><p>Uma iniciativa para quem quer entrar no mundo da tecnologia, aprender a criar e transformar ideias em projetos reais.</p></section>
+<section class="panel" id="participar">
+<h2>🎯 Escolha seu número</h2><p class="sub">Selecione apenas um número de 1 a 10. Existem duas opções premiadas nesta edição: <b>4 e 6</b>.</p>
+<div class="numbers" id="numbers" aria-label="Escolha um número"></div>
+<button class="action" id="confirm" disabled>Confirmar minha escolha</button>
+<div class="result" id="result" role="status" aria-live="polite"></div>
+<p class="note">A escolha fica registrada apenas neste navegador. Isso não impede que a mesma pessoa participe por outro aparelho ou navegador. Não informe senhas ou dados pessoais sensíveis.</p>
+</section>
+<section class="panel"><h2>🎓 O que você pode aprender</h2><p class="sub">O apoio é totalmente gratuito e voltado ao aprendizado e à criação.</p><div class="info-grid">
+<div class="info"><b>💻 Programação</b><p>Lógica, fundamentos e desenvolvimento de projetos.</p></div>
+<div class="info"><b>🎮 Criação de jogos</b><p>Ideias, mecânicas, protótipos e desenvolvimento.</p></div>
+<div class="info"><b>🧊 Gráficos e 3D</b><p>Modelagem, arte digital e criação de ambientes.</p></div>
+</div></section>
+<section class="panel"><h2>📌 Como funciona</h2><p class="sub">Escolha um número. Se selecionar 4 ou 6, a página informa que sua escolha corresponde a uma das opções premiadas e apresenta o contato para conversar sobre os próximos passos. O apoio não tem custo. Combine os detalhes diretamente com o organizador.</p><p class="note">Importante: esta é uma página estática do GitHub Pages. O registro é local e não existe banco de dados central para validar inscrições únicas. A confirmação final deve ser feita pelo organizador.</p></section>
+</main>
+<footer class="wrap footer">SORTEIO DEV 10 · Aprender, criar e desenvolver.<br>Uma iniciativa independente de apoio gratuito ao aprendizado.</footer>
+<script>
+const grid=document.getElementById('numbers'),confirmBtn=document.getElementById('confirm'),result=document.getElementById('result');
+let chosen=null;const key='sorteio-dev-10-choice-v1';let previous=localStorage.getItem(key);
+for(let n=1;n<=10;n++){const b=document.createElement('button');b.className='num';b.textContent=n;b.type='button';b.setAttribute('aria-label','Número '+n);b.addEventListener('click',()=>{if(previous)return;chosen=n;document.querySelectorAll('.num').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');confirmBtn.disabled=false});grid.appendChild(b)}
+if(previous){chosen=Number(previous);document.querySelectorAll('.num')[chosen-1]?.classList.add('selected');document.querySelectorAll('.num').forEach(x=>x.disabled=true);confirmBtn.disabled=true;result.className='result show';result.textContent='Este navegador já registrou a escolha número '+chosen+'. Para dúvidas, fale com o organizador.'}
+confirmBtn.addEventListener('click',()=>{if(!chosen||previous)return;localStorage.setItem(key,String(chosen));previous=String(chosen);document.querySelectorAll('.num').forEach(x=>x.disabled=true);confirmBtn.disabled=true;const win=chosen===4||chosen===6;result.className='result show'+(win?' win':'');if(win){result.innerHTML='<strong>🎉 Você encontrou uma das opções premiadas!</strong><br>Sua escolha foi o número '+chosen+'. Fale com o organizador para confirmar os próximos passos e conhecer o apoio gratuito.';const a=document.createElement('a');a.href='https://wa.me/5566992663303?text='+encodeURIComponent('Olá! Escolhi o número '+chosen+' no Sorteio Dev 10. Gostaria de confirmar os próximos passos do apoio gratuito.');a.target='_blank';a.rel='noopener';a.textContent='Conversar pelo WhatsApp';a.style.display='inline-block';a.style.marginTop='12px';result.appendChild(document.createElement('br'));result.appendChild(a)}else{result.textContent='Sua escolha foi o número '+chosen+'. Obrigado por participar! Nesta edição, as opções premiadas são 4 e 6.'}});
+</script>
+</body>
+</html>
