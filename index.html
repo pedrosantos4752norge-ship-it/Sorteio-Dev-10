@@ -1,88 +1,104 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#080d1b">
-<title>Sorteio Dev 10 | Uma oportunidade pode começar aqui</title>
+<title>Sorteio Dev 10</title>
 <style>
-:root{--bg:#070b16;--panel:#10182b;--line:#243454;--blue:#48a6ff;--cyan:#63e4ff;--text:#f4f7ff;--muted:#aab6ce;--green:#6df0b2}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#18345d 0,transparent 45%),var(--bg);color:var(--text);font-family:Inter,system-ui,Arial,sans-serif;min-height:100vh}
-.wrap{width:min(100% - 30px,900px);margin:auto}.top{display:flex;justify-content:space-between;align-items:center;padding:22px 0}.brand{font-weight:900;letter-spacing:1.5px}.brand span{color:var(--cyan)}.tag{font-size:12px;color:var(--cyan);border:1px solid #2b6681;border-radius:99px;padding:7px 11px}
-.hero{text-align:center;padding:56px 0 32px}.eyebrow{color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:3px}.hero h1{font-size:clamp(38px,9vw,68px);line-height:1.02;margin:15px 0}.hero h1 em{font-style:normal;color:var(--cyan)}.hero p{color:var(--muted);max-width:600px;margin:0 auto;line-height:1.7}
-.panel{background:linear-gradient(145deg,#121d34,#0d1425);border:1px solid var(--line);border-radius:24px;padding:clamp(18px,4vw,32px);box-shadow:0 18px 70px #0005;margin:25px auto}.panel h2{margin:0 0 8px;font-size:24px}.sub{color:var(--muted);font-size:14px;line-height:1.6;margin:0 0 22px}
-.numbers{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.num{aspect-ratio:1;border:1px solid #304365;background:#0b1324;color:white;border-radius:15px;font-size:clamp(20px,5vw,30px);font-weight:850;cursor:pointer;transition:.18s}.num:hover{transform:translateY(-3px);border-color:var(--cyan)}.num.selected{background:linear-gradient(145deg,#1378c7,#174a88);border-color:#8beaff;box-shadow:0 0 22px #36baff55}.num:disabled{opacity:.45;cursor:not-allowed}
-.action{display:block;width:100%;border:0;border-radius:14px;padding:16px;background:linear-gradient(90deg,#167bd2,#22b8d5);color:white;font-size:16px;font-weight:850;margin-top:20px;cursor:pointer}.action:disabled{opacity:.4;cursor:not-allowed}
-.note{font-size:12px;color:#8e9bb4;line-height:1.55;margin-top:15px}.result{display:none;margin-top:18px;padding:18px;border-radius:14px;background:#0b2030;border:1px solid #2b7181;line-height:1.6}.result.show{display:block}.result.win{background:#10271f;border-color:#287c58}.result strong{color:var(--green)}
-.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.info{padding:17px;border:1px solid var(--line);border-radius:16px;background:#0d1527}.info b{display:block;margin-bottom:7px}.info p{font-size:13px;color:var(--muted);line-height:1.55;margin:0}.footer{text-align:center;color:#7f8ba3;font-size:12px;padding:25px 0 40px}
-a{color:var(--cyan)}@media(max-width:560px){.hero{padding-top:38px}.info-grid{grid-template-columns:1fr}.numbers{gap:8px}.num{border-radius:12px}}
+:root{color-scheme:dark;--bg:#080d1b;--panel:#111b30;--line:#293b5d;--cyan:#65e4ff;--blue:#2589e8;--muted:#aab7ce;--green:#71e8ad}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#1c4770,transparent 48%),var(--bg);color:#f5f8ff;font-family:system-ui,Arial,sans-serif;min-height:100vh}.wrap{width:min(100% - 30px,760px);margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;padding:22px 0}.brand{font-weight:900;letter-spacing:1.4px}.brand span{color:var(--cyan)}.pill{border:1px solid #32627e;border-radius:99px;padding:7px 11px;color:var(--cyan);font-size:11px;font-weight:800}
+.hero{text-align:center;padding:48px 0 24px}.eyebrow{font-size:11px;letter-spacing:3px;color:var(--cyan);font-weight:900}.hero h1{font-size:clamp(38px,9vw,64px);line-height:1.03;margin:14px 0}.hero h1 span{color:var(--cyan)}.hero p{color:var(--muted);line-height:1.7;max-width:570px;margin:auto}
+.panel{background:linear-gradient(145deg,#14213a,#0e1729);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,4vw,30px);margin:20px 0;box-shadow:0 20px 60px #0004}.panel h2{margin:0 0 8px;font-size:23px}.muted{color:var(--muted);font-size:14px;line-height:1.6}.status{margin:14px 0;padding:12px 14px;border:1px solid #725a30;background:#2a2114;color:#ffdc9b;border-radius:12px;font-size:13px;line-height:1.5}
+.auth{display:flex;gap:9px;margin:18px 0 12px}.auth input{flex:1;min-width:0;background:#091326;border:1px solid var(--line);border-radius:12px;padding:13px;color:white;font:inherit}.btn{border:0;border-radius:12px;padding:13px 16px;background:linear-gradient(90deg,#167bd2,#20a9c9);color:white;font-weight:850;font-size:14px;cursor:pointer}.btn:disabled{opacity:.45;cursor:not-allowed}.numbers{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:20px 0}.num{aspect-ratio:1;border:1px solid #354a6d;border-radius:14px;background:#091326;color:#fff;font-size:clamp(21px,5vw,30px);font-weight:900;cursor:pointer}.num.chosen{background:linear-gradient(145deg,#1378c7,#174a88);border-color:#8beaff;box-shadow:0 0 20px #36baff55}.num.taken{background:#252d3c;color:#7d899b;border-color:#414b5b;text-decoration:line-through;cursor:not-allowed}.selected{color:var(--cyan);font-weight:800}.draw{width:100%;padding:16px;font-size:16px}.result{display:none;margin-top:16px;padding:17px;border-radius:14px;background:#0b2030;border:1px solid #2b7181;line-height:1.6}.result.show{display:block}.result.win{background:#10271f;border-color:#287c58}.result b{color:var(--green)}.small{font-size:12px;color:#8796af;line-height:1.6}.rules{display:grid;gap:10px}.rule{padding:13px 14px;background:#0b1528;border:1px solid #263753;border-radius:13px;color:#c3cee0;font-size:13px;line-height:1.5}footer{text-align:center;color:#8290a8;font-size:12px;padding:22px 0 40px}
+@media(max-width:520px){.auth{flex-direction:column}.numbers{gap:7px}.num{border-radius:11px}.hero{padding-top:35px}}
 </style>
 </head>
 <body>
-<header class="wrap top"><div class="brand">SORTEIO <span>DEV 10</span></div><div class="tag">OPORTUNIDADE GRATUITA</div></header>
+<header class="wrap"><div class="brand">SORTEIO <span>DEV 10</span></div><div class="pill">PARTICIPAÇÃO GRATUITA</div></header>
 <main class="wrap">
-<section class="hero"><div class="eyebrow">SEU PRÓXIMO PASSO COMEÇA AQUI</div><h1> Aperte sortear.<br><em>Deixe a sorte decidir.</em></h1><p>Uma iniciativa para quem quer entrar no mundo da tecnologia, aprender a criar e transformar ideias em projetos reais.</p></section>
-<section class="panel" id="participar">
-<h2>🎲 Faça seu sorteio</h2><p class="sub">Aperte o botão e o sistema sorteará automaticamente um número de 1 a 10. Os números premiados são <b>4 e 6</b>.</p>
-<div class="numbers" id="numbers" aria-label="Números do sorteio"></div>
-<button class="action" id="confirm">🎲 SORTEAR AGORA</button>
+<section class="hero"><div class="eyebrow">UMA CHANCE POR PARTICIPANTE</div><h1>Escolha seu número.<br><span>Boa sorte!</span></h1><p>Entre com seu e-mail, escolha um número disponível e faça seu sorteio. Cada participante pode registrar apenas uma escolha.</p></section>
+<section class="panel">
+<h2>🎯 Participar do sorteio</h2><p class="muted">Entre com seu e-mail para identificar sua participação. O número escolhido fica reservado para você e não poderá ser usado por outra pessoa.</p>
+<div class="status" id="status">O sistema compartilhado ainda precisa ser conectado ao banco de dados para ativar os bloqueios entre celulares.</div>
+<div class="auth"><input id="email" type="email" autocomplete="email" placeholder="Seu e-mail"><button class="btn" id="login">Entrar / criar acesso</button></div>
+<p class="small" id="authmsg">Você receberá um link de acesso por e-mail. Não compartilhe esse link com outras pessoas.</p>
+<div id="game" hidden>
+<p class="muted">Escolha um número de 1 a 10. Os números já reservados aparecem bloqueados.</p>
+<div class="numbers" id="numbers"></div>
+<p>Seu número: <span class="selected" id="chosen">Nenhum</span></p>
+<button class="btn draw" id="draw" disabled>🎲 CONFIRMAR ESCOLHA E SORTEAR</button>
 <div class="result" id="result" role="status" aria-live="polite"></div>
-<p class="note">O resultado fica salvo neste navegador para evitar um segundo sorteio no mesmo navegador. Como o site usa somente GitHub Pages, não há registro central e a trava não acompanha a pessoa em outros aparelhos ou navegadores.</p>
+</div>
 </section>
-<section class="panel"><h2>🎓 O que você pode aprender</h2><p class="sub">O apoio é totalmente gratuito e voltado ao aprendizado e à criação.</p><div class="info-grid">
-<div class="info"><b>💻 Programação</b><p>Lógica, fundamentos e desenvolvimento de projetos.</p></div>
-<div class="info"><b>🎮 Criação de jogos</b><p>Ideias, mecânicas, protótipos e desenvolvimento.</p></div>
-<div class="info"><b>🧊 Gráficos e 3D</b><p>Modelagem, arte digital e criação de ambientes.</p></div>
-</div></section>
-<section class="panel"><h2>📌 Como funciona</h2><p class="sub">Aperte em SORTEAR AGORA. O sistema escolhe aleatoriamente um número entre 1 e 10. Se sair 4 ou 6, você recebe a mensagem de número premiado e pode falar com o organizador. A participação e o apoio são gratuitos.</p><p class="note">Transparência: o sorteio é feito no próprio navegador e o resultado fica salvo localmente. Não há banco de dados central, portanto não é possível garantir uma participação por pessoa em todos os aparelhos. A confirmação de qualquer prêmio deve ser feita pelo organizador.</p></section>
+<section class="panel"><h2>Como funciona</h2><div class="rules">
+<div class="rule">1. Cada participante entra com seu próprio e-mail.</div>
+<div class="rule">2. Cada conta pode escolher somente um número.</div>
+<div class="rule">3. Um número reservado fica indisponível para os demais participantes, inclusive em outros celulares.</div>
+<div class="rule">4. O sistema sorteia um número de 1 a 10. Se ele for igual ao número escolhido, o participante vence.</div>
+<div class="rule">5. Se duas pessoas tentarem reservar o mesmo número ao mesmo tempo, o banco de dados aceitará apenas a primeira reserva.</div>
+</div><p class="small">A participação é gratuita. O resultado e qualquer prêmio devem ser conferidos com o organizador.</p></section>
 </main>
-<footer class="wrap footer">SORTEIO DEV 10 · Aprender, criar e desenvolver.<br>Uma iniciativa independente de apoio gratuito ao aprendizado.</footer>
-<script>
-const grid=document.getElementById('numbers');
-const drawBtn=document.getElementById('confirm');
-const result=document.getElementById('result');
-const key='sorteio-dev-10-random-v2';
-let previous=localStorage.getItem(key);
-for(let n=1;n<=10;n++){
-  const tile=document.createElement('div');
-  tile.className='num';
-  tile.textContent='?';
-  tile.setAttribute('aria-label','Número oculto '+n);
-  grid.appendChild(tile);
+<footer class="wrap">SORTEIO DEV 10 · Aprender, criar e desenvolver.</footer>
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+// Preencha estes dois valores depois de criar o projeto Supabase.
+const SUPABASE_URL = 'COLE_A_URL_DO_SEU_PROJETO';
+const SUPABASE_ANON_KEY = 'COLE_SUA_CHAVE_PUBLICA_ANON';
+
+const statusEl=document.getElementById('status'),emailEl=document.getElementById('email');
+const loginBtn=document.getElementById('login'),authMsg=document.getElementById('authmsg');
+const game=document.getElementById('game'),numbers=document.getElementById('numbers');
+const chosenEl=document.getElementById('chosen'),drawBtn=document.getElementById('draw'),result=document.getElementById('result');
+let db=null,chosen=null,session=null;
+const configured=SUPABASE_URL.startsWith('https://')&&!SUPABASE_ANON_KEY.startsWith('COLE_');
+function message(text){statusEl.textContent=text}
+if(configured){
+ db=createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+ const {data}=await db.auth.getSession();session=data.session;
+ if(session) await start();
+ db.auth.onAuthStateChange(async(_event,newSession)=>{session=newSession;if(session)await start();else{game.hidden=true;message('Entre com seu e-mail para participar.')}});
+}else{
+ loginBtn.disabled=true;emailEl.disabled=true;
+ message('Configuração pendente: crie um projeto Supabase e adicione a URL e a chave pública no código do site. Até lá, nenhuma escolha será registrada.');
+ authMsg.textContent='O site visual já está preparado, mas os bloqueios entre dispositivos só funcionarão depois da conexão com o banco de dados.';
 }
-function showResult(n){
-  document.querySelectorAll('.num').forEach((tile,i)=>{
-    tile.textContent=String(i+1);
-    tile.classList.toggle('selected',i+1===n);
-  });
-  const win=n===4||n===6;
-  result.className='result show'+(win?' win':'');
-  if(win){
-    result.innerHTML='<strong>🎉 SAIU UM NÚMERO PREMIADO!</strong><br>O número sorteado foi <b>'+n+'</b>. Fale com o organizador para confirmar os próximos passos e conhecer o apoio gratuito.';
-    const a=document.createElement('a');
-    a.href='https://wa.me/5566992663303?text='+encodeURIComponent('Olá! O sorteio do Sorteio Dev 10 apresentou o número '+n+'. Gostaria de confirmar os próximos passos do apoio gratuito.');
-    a.target='_blank';a.rel='noopener';a.textContent='Conversar pelo WhatsApp';
-    a.style.display='inline-block';a.style.marginTop='12px';
-    result.appendChild(document.createElement('br'));result.appendChild(a);
-  }else{
-    result.textContent='O número sorteado foi '+n+'. Nesta edição, os números premiados são 4 e 6. Obrigado por participar!';
-  }
+loginBtn.addEventListener('click',async()=>{
+ if(!db)return;
+ const email=emailEl.value.trim();if(!email){authMsg.textContent='Digite um e-mail válido.';return;}
+ loginBtn.disabled=true;authMsg.textContent='Enviando link de acesso...';
+ const {error}=await db.auth.signInWithOtp({email,options:{emailRedirectTo:location.href}});
+ loginBtn.disabled=false;authMsg.textContent=error?error.message:'Confira sua caixa de entrada e abra o link enviado para entrar.';
+});
+async function start(){
+ game.hidden=false;message('Acesso confirmado. Carregando números disponíveis...');
+ const {data:mine,error:mineErr}=await db.from('draw_picks').select('number').eq('user_id',session.user.id).maybeSingle();
+ if(mineErr){message('Não foi possível consultar sua participação. Confira a configuração do banco de dados.');return;}
+ if(mine){chosen=mine.number;chosenEl.textContent=mine.number+' (já reservado)';drawBtn.disabled=true;drawBtn.textContent='VOCÊ JÁ PARTICIPOU';await refresh();return;}
+ await refresh();message('Escolha um número disponível. Você poderá participar apenas uma vez.');
 }
-if(previous){
-  drawBtn.disabled=true;
-  drawBtn.textContent='SORTEIO JÁ REALIZADO NESTE NAVEGADOR';
-  showResult(Number(previous));
-  result.insertAdjacentText('beforeend',' Este navegador já realizou o sorteio.');
+async function refresh(){
+ const {data,error}=await db.from('draw_picks').select('number');
+ if(error){message('Erro ao carregar os números. Tente novamente.');return;}
+ numbers.innerHTML='';
+ for(let n=1;n<=10;n++){
+  const taken=data.some(x=>x.number===n),b=document.createElement('button');
+  b.className='num'+(chosen===n?' chosen':'')+(taken?' taken':'');b.textContent=n;b.disabled=taken||!!chosen;
+  b.setAttribute('aria-label',taken?'Número '+n+' reservado':'Escolher número '+n);
+  b.addEventListener('click',()=>{chosen=n;chosenEl.textContent=String(n);drawBtn.disabled=false;refresh();});
+  numbers.appendChild(b);
+ }
 }
-drawBtn.addEventListener('click',()=>{
-  if(previous)return;
-  const n=Math.floor(Math.random()*10)+1;
-  localStorage.setItem(key,String(n));
-  previous=String(n);
-  drawBtn.disabled=true;
-  drawBtn.textContent='SORTEIO CONCLUÍDO';
-  showResult(n);
+drawBtn.addEventListener('click',async()=>{
+ if(!db||!session||!chosen)return;
+ drawBtn.disabled=true;message('Registrando sua escolha...');
+ const {error}=await db.rpc('reserve_draw_number',{chosen_number:chosen});
+ if(error){message(error.message.includes('duplicate')?'Esse número ou sua participação já foi registrado. Atualize a página para ver os números disponíveis.':'Não foi possível registrar a escolha: '+error.message);drawBtn.disabled=false;chosen=null;chosenEl.textContent='Nenhum';await refresh();return;}
+ const drawn=Math.floor(Math.random()*10)+1,win=drawn===chosen;
+ result.className='result show'+(win?' win':'');
+ result.textContent=win?'🎉 Parabéns! O número sorteado foi '+drawn+', igual ao número que você escolheu. Entre em contato com o organizador para confirmar.':'O número sorteado foi '+drawn+'. Você escolheu '+chosen+'. Desta vez os números não coincidiram. Obrigado por participar!';
+ drawBtn.textContent='PARTICIPAÇÃO CONCLUÍDA';chosenEl.textContent=chosen+' (reservado)';await refresh();
 });
 </script>
-</body>
-</html>
+</body></html>
