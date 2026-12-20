@@ -24,24 +24,24 @@ a{color:var(--cyan)}@media(max-width:560px){.hero{padding-top:38px}.info-grid{gr
 <section class="hero"><div class="eyebrow">SEU PRÓXIMO PASSO COMEÇA AQUI</div><h1> Aperte sortear.<br><em>Deixe a sorte decidir.</em></h1><p>Uma iniciativa para quem quer entrar no mundo da tecnologia, aprender a criar e transformar ideias em projetos reais.</p></section>
 <section class="panel" id="participar">
 <h2>🎲 Faça seu sorteio</h2><p class="sub">Aperte o botão e o sistema sorteará automaticamente um número de 1 a 10. Os números premiados são <b>4 e 6</b>.</p>
-<div class="numbers" id="numbers" aria-label="Escolha um número"></div>
-<button class="action" id="confirm" disabled>🎲 SORTEAR AGORA</button>
+<div class="numbers" id="numbers" aria-label="Números do sorteio"></div>
+<button class="action" id="confirm">🎲 SORTEAR AGORA</button>
 <div class="result" id="result" role="status" aria-live="polite"></div>
-<p class="note">A escolha fica registrada apenas neste navegador. Isso não impede que a mesma pessoa participe por outro aparelho ou navegador. Não informe senhas ou dados pessoais sensíveis.</p>
+<p class="note">O resultado fica salvo neste navegador para evitar um segundo sorteio no mesmo navegador. Como o site usa somente GitHub Pages, não há registro central e a trava não acompanha a pessoa em outros aparelhos ou navegadores.</p>
 </section>
 <section class="panel"><h2>🎓 O que você pode aprender</h2><p class="sub">O apoio é totalmente gratuito e voltado ao aprendizado e à criação.</p><div class="info-grid">
 <div class="info"><b>💻 Programação</b><p>Lógica, fundamentos e desenvolvimento de projetos.</p></div>
 <div class="info"><b>🎮 Criação de jogos</b><p>Ideias, mecânicas, protótipos e desenvolvimento.</p></div>
 <div class="info"><b>🧊 Gráficos e 3D</b><p>Modelagem, arte digital e criação de ambientes.</p></div>
 </div></section>
-<section class="panel"><h2>📌 Como funciona</h2><p class="sub">Aperte em SORTEAR AGORA. O sistema escolhe aleatoriamente um número entre 1 e 10. Se sair 4 ou 6, você recebe a mensagem de número premiado e pode falar com o organizador. A participação e o apoio são gratuitos.</p><p class="note">Importante: esta é uma página estática do GitHub Pages. O registro é local e não existe banco de dados central para validar inscrições únicas. A confirmação final deve ser feita pelo organizador.</p></section>
+<section class="panel"><h2>📌 Como funciona</h2><p class="sub">Aperte em SORTEAR AGORA. O sistema escolhe aleatoriamente um número entre 1 e 10. Se sair 4 ou 6, você recebe a mensagem de número premiado e pode falar com o organizador. A participação e o apoio são gratuitos.</p><p class="note">Transparência: o sorteio é feito no próprio navegador e o resultado fica salvo localmente. Não há banco de dados central, portanto não é possível garantir uma participação por pessoa em todos os aparelhos. A confirmação de qualquer prêmio deve ser feita pelo organizador.</p></section>
 </main>
 <footer class="wrap footer">SORTEIO DEV 10 · Aprender, criar e desenvolver.<br>Uma iniciativa independente de apoio gratuito ao aprendizado.</footer>
 <script>
 const grid=document.getElementById('numbers');
 const drawBtn=document.getElementById('confirm');
 const result=document.getElementById('result');
-const key='sorteio-dev-10-random-v1';
+const key='sorteio-dev-10-random-v2';
 let previous=localStorage.getItem(key);
 for(let n=1;n<=10;n++){
   const tile=document.createElement('div');
