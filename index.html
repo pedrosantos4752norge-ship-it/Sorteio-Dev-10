@@ -25,7 +25,7 @@ a{color:var(--cyan)}@media(max-width:560px){.hero{padding-top:38px}.info-grid{gr
 <section class="panel" id="participar">
 <h2>🎲 Faça seu sorteio</h2><p class="sub">Aperte o botão e o sistema sorteará automaticamente um número de 1 a 10. Os números premiados são <b>4 e 6</b>.</p>
 <div class="numbers" id="numbers" aria-label="Escolha um número"></div>
-<button class="action" id="confirm" disabled>Confirmar minha escolha</button>
+<button class="action" id="confirm" disabled>🎲 SORTEAR AGORA</button>
 <div class="result" id="result" role="status" aria-live="polite"></div>
 <p class="note">A escolha fica registrada apenas neste navegador. Isso não impede que a mesma pessoa participe por outro aparelho ou navegador. Não informe senhas ou dados pessoais sensíveis.</p>
 </section>
@@ -38,11 +38,51 @@ a{color:var(--cyan)}@media(max-width:560px){.hero{padding-top:38px}.info-grid{gr
 </main>
 <footer class="wrap footer">SORTEIO DEV 10 · Aprender, criar e desenvolver.<br>Uma iniciativa independente de apoio gratuito ao aprendizado.</footer>
 <script>
-const grid=document.getElementById('numbers'),confirmBtn=document.getElementById('confirm'),result=document.getElementById('result');
-let chosen=null;const key='sorteio-dev-10-choice-v1';let previous=localStorage.getItem(key);
-for(let n=1;n<=10;n++){const b=document.createElement('button');b.className='num';b.textContent=n;b.type='button';b.setAttribute('aria-label','Número '+n);b.addEventListener('click',()=>{if(previous)return;chosen=n;document.querySelectorAll('.num').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');confirmBtn.disabled=false});grid.appendChild(b)}
-if(previous){chosen=Number(previous);document.querySelectorAll('.num')[chosen-1]?.classList.add('selected');document.querySelectorAll('.num').forEach(x=>x.disabled=true);confirmBtn.disabled=true;result.className='result show';result.textContent='Este navegador já registrou a escolha número '+chosen+'. Para dúvidas, fale com o organizador.'}
-confirmBtn.addEventListener('click',()=>{if(!chosen||previous)return;localStorage.setItem(key,String(chosen));previous=String(chosen);document.querySelectorAll('.num').forEach(x=>x.disabled=true);confirmBtn.disabled=true;const win=chosen===4||chosen===6;result.className='result show'+(win?' win':'');if(win){result.innerHTML='<strong>🎉 Você encontrou uma das opções premiadas!</strong><br>Sua escolha foi o número '+chosen+'. Fale com o organizador para confirmar os próximos passos e conhecer o apoio gratuito.';const a=document.createElement('a');a.href='https://wa.me/5566992663303?text='+encodeURIComponent('Olá! Escolhi o número '+chosen+' no Sorteio Dev 10. Gostaria de confirmar os próximos passos do apoio gratuito.');a.target='_blank';a.rel='noopener';a.textContent='Conversar pelo WhatsApp';a.style.display='inline-block';a.style.marginTop='12px';result.appendChild(document.createElement('br'));result.appendChild(a)}else{result.textContent='Sua escolha foi o número '+chosen+'. Obrigado por participar! Nesta edição, as opções premiadas são 4 e 6.'}});
+const grid=document.getElementById('numbers');
+const drawBtn=document.getElementById('confirm');
+const result=document.getElementById('result');
+const key='sorteio-dev-10-random-v1';
+let previous=localStorage.getItem(key);
+for(let n=1;n<=10;n++){
+  const tile=document.createElement('div');
+  tile.className='num';
+  tile.textContent='?';
+  tile.setAttribute('aria-label','Número oculto '+n);
+  grid.appendChild(tile);
+}
+function showResult(n){
+  document.querySelectorAll('.num').forEach((tile,i)=>{
+    tile.textContent=String(i+1);
+    tile.classList.toggle('selected',i+1===n);
+  });
+  const win=n===4||n===6;
+  result.className='result show'+(win?' win':'');
+  if(win){
+    result.innerHTML='<strong>🎉 SAIU UM NÚMERO PREMIADO!</strong><br>O número sorteado foi <b>'+n+'</b>. Fale com o organizador para confirmar os próximos passos e conhecer o apoio gratuito.';
+    const a=document.createElement('a');
+    a.href='https://wa.me/5566992663303?text='+encodeURIComponent('Olá! O sorteio do Sorteio Dev 10 apresentou o número '+n+'. Gostaria de confirmar os próximos passos do apoio gratuito.');
+    a.target='_blank';a.rel='noopener';a.textContent='Conversar pelo WhatsApp';
+    a.style.display='inline-block';a.style.marginTop='12px';
+    result.appendChild(document.createElement('br'));result.appendChild(a);
+  }else{
+    result.textContent='O número sorteado foi '+n+'. Nesta edição, os números premiados são 4 e 6. Obrigado por participar!';
+  }
+}
+if(previous){
+  drawBtn.disabled=true;
+  drawBtn.textContent='SORTEIO JÁ REALIZADO NESTE NAVEGADOR';
+  showResult(Number(previous));
+  result.insertAdjacentText('beforeend',' Este navegador já realizou o sorteio.');
+}
+drawBtn.addEventListener('click',()=>{
+  if(previous)return;
+  const n=Math.floor(Math.random()*10)+1;
+  localStorage.setItem(key,String(n));
+  previous=String(n);
+  drawBtn.disabled=true;
+  drawBtn.textContent='SORTEIO CONCLUÍDO';
+  showResult(n);
+});
 </script>
 </body>
 </html>
