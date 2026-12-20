@@ -22,7 +22,7 @@
 <section class="panel" id="sorteio">
 <h2>🎯 Faça seu sorteio</h2><p class="muted">Os números disponíveis vão de <strong>1 a 20</strong>. O sistema escolhe um número aleatório para você.</p>
 <div class="drawbox"><div class="draw-number idle" id="drawNumber">APERTE<br>SORTEAR</div><button class="btn" id="drawButton" type="button">🎲 SORTEAR AGORA</button><div class="result" id="result" role="status" aria-live="polite"></div></div><div class="number-area"><p class="muted"><strong>Números disponíveis:</strong></p><div class="number-grid" id="numberGrid"></div></div>
-<p class="small" id="attemptNote">Uma participação por navegador. Depois de sortear, o resultado fica salvo neste aparelho.</p>
+<p class="small" id="attemptNote">Você pode repetir o sorteio quantas vezes quiser. Os resultados ficam salvos no histórico deste navegador.</p>
 </section>
 <section class="panel"><h2>📚 Cursos disponíveis</h2><p class="muted">Veja os conteúdos que fazem parte da iniciativa. Todos os cursos são gratuitos.</p><div class="course-grid">
 <div class="course"><b>Programação do zero</b><p>Lógica, algoritmos e fundamentos para começar a programar.</p></div>
@@ -78,37 +78,27 @@
     resultBox.className='result show '+(won?'win':'lose');
     resultBox.innerHTML=won
       ? '<strong>🎉 VOCÊ GANHOU!</strong><br>O número sorteado foi <strong>'+number+'</strong>, um dos dois números premiados. Entre em contato pelo WhatsApp para confirmar.'
-      : '<strong>Não foi desta vez.</strong><br>O número sorteado foi <strong>'+number+'</strong>. Os números premiados são 4 e 6. Obrigado por participar!';
-  }
-  function lockIfPlayed(){
-    const items=readHistory();
-    if(items.length){
-      button.disabled=true;
-      button.textContent='PARTICIPAÇÃO JÁ REALIZADA';
-      note.textContent='Este navegador já realizou um sorteio. O resultado está salvo no histórico abaixo.';
-      const last=items[items.length-1];
-      showResult(Number(last.number),Boolean(last.won));
-    }
+      : '<strong>Não foi desta vez.</strong><br>O número sorteado foi <strong>'+number+'</strong>. Os números premiados são 4 e 6. Você pode tentar novamente!';
   }
   button.addEventListener('click',function(){
-    if(readHistory().length) return;
     button.disabled=true;
     button.textContent='SORTEANDO...';
     const number=Math.floor(Math.random()*MAX_NUMBER)+1;
     const won=WINNING_NUMBERS.includes(number);
-    const item={number:number,won:won,date:new Date().toISOString()};
-    const saved=writeHistory([item]);
+    const items=readHistory();
+    items.push({number:number,won:won,date:new Date().toISOString()});
+    const saved=writeHistory(items);
     showResult(number,won);
-    button.textContent='SORTEIO CONCLUÍDO';
+    button.disabled=false;
+    button.textContent='🎲 SORTEAR NOVAMENTE';
     note.textContent=saved
-      ? 'Seu resultado foi salvo neste navegador. Veja o histórico abaixo.'
-      : 'Resultado exibido. O navegador não permitiu salvar o histórico.';
+      ? 'Você pode sortear quantas vezes quiser. Cada resultado fica registrado no histórico deste navegador.'
+      : 'Você pode continuar sorteando. O navegador não permitiu salvar o histórico.';
     renderNumbers();
     renderHistory();
   });
   renderNumbers();
   renderHistory();
-  lockIfPlayed();
 })();
 </script>
 </body></html>
