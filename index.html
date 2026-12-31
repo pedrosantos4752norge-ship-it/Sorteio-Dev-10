@@ -1,42 +1,56 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<meta http-equiv="Pragma" content="no-cache">
-<meta http-equiv="Expires" content="0">
-<meta name="theme-color" content="#080d1b">
-<title>Site bloqueado | Sorteio encerrado</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10091c">
+<title>Panda World Points | Criar conta</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;display:grid;place-items:center;padding:22px;background:radial-gradient(ellipse at 50% 0%,#19466d,transparent 55%),#080d1b;color:#f4f7ff;font-family:system-ui,Arial,sans-serif}
-main{width:min(100%,560px);padding:clamp(24px,6vw,42px);text-align:center;background:linear-gradient(145deg,#14213a,#0e1729);border:1px solid #293d60;border-radius:24px;box-shadow:0 18px 55px #0005}
-.icon{font-size:48px;margin-bottom:12px}
-.locked{display:inline-block;margin:0 0 14px;padding:9px 15px;border-radius:9px;background:#4a1722;border:1px solid #a63c50;color:#ffd9df;font-size:12px;font-weight:950;letter-spacing:2px}.tag{display:inline-block;padding:7px 12px;border:1px solid #32627e;border-radius:99px;color:#65e4ff;font-size:11px;font-weight:900;letter-spacing:2px}
-h1{font-size:clamp(32px,8vw,48px);line-height:1.08;margin:18px 0 10px}
-p{color:#adbad0;line-height:1.7;margin:0}
-.winners{display:grid;gap:12px;margin:28px 0}
-.winner{padding:18px;border:1px solid #32627e;background:#0b1528;border-radius:15px}
-.winner strong{display:block;font-size:21px;margin-bottom:5px}
-.number{color:#65e4ff;font-weight:950;font-size:16px}
-footer{margin-top:24px;color:#8290a8;font-size:12px}
-</style>
-</head>
-<body>
-<main>
-<div class="icon">🔒</div>
-<div class="locked">SITE BLOQUEADO</div>
-<div class="tag">SORTEIO ENCERRADO</div>
-<h1>Participações encerradas!</h1>
-<p>Este site foi bloqueado porque o sorteio já terminou. Não é mais possível participar.</p>
-<p style="margin-top:12px">Os ganhadores oficiais foram:</p>
-<div class="winners">
-<div class="winner"><strong>Raphael</strong><span class="number">Número sorteado: 4</span></div>
-<div class="winner"><strong>Nescau</strong><span class="number">Número sorteado: 6</span></div>
-</div>
-<p>Parabéns aos ganhadores! 🎉 Em breve, entrarei em contato para ajudar vocês durante todo o processo.</p>
-<footer>🔒 SITE BLOQUEADO · SORTEIO DEV 20 · Não há novas participações</footer>
+:root{color-scheme:dark;--bg:#0b0812;--panel:#171020;--line:#302044;--purple:#9b5cff;--light:#c9a6ff;--white:#f8f5ff;--muted:#a99db8}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#51218b66,transparent 48%),radial-gradient(circle at 90% 80%,#35115a44,transparent 30%),var(--bg);font-family:Inter,system-ui,Arial,sans-serif;color:var(--white);padding:26px 16px;display:grid;place-items:center}
+.wrap{width:min(100%,490px)}.brand{text-align:center;margin-bottom:20px}.mascot{width:94px;height:94px;margin:0 auto 12px;border-radius:28px;display:grid;place-items:center;font-size:55px;background:linear-gradient(145deg,#25123b,#100b18);border:1px solid #a66aff88;box-shadow:0 0 35px #8d42ff30}.brand h1{font-size:clamp(25px,6vw,32px);letter-spacing:1.2px;margin:0}.brand h1 span{color:var(--light)}.brand p{color:var(--muted);font-size:12px;letter-spacing:2px;margin:8px 0 0}
+.card{background:linear-gradient(155deg,#1c1428f5,#120d1bf5);border:1px solid var(--line);border-radius:22px;padding:25px;box-shadow:0 22px 65px #0008}.eyebrow{color:var(--light);font-size:11px;font-weight:800;letter-spacing:2px}.card h2{font-size:24px;margin:7px 0 5px}.sub{color:var(--muted);font-size:13px;margin:0 0 20px;line-height:1.5}
+label{display:block;font-size:12px;font-weight:700;margin:15px 0 7px;color:#e9e1f4}input{width:100%;height:46px;border-radius:11px;border:1px solid #3a2b4d;background:#0d0914;color:white;padding:0 13px;font:inherit;outline:none}input:focus{border-color:var(--purple);box-shadow:0 0 0 3px #9b5cff22}input::placeholder{color:#71677d}.pw{position:relative}.pw input{padding-right:52px}.eye{position:absolute;right:7px;top:6px;height:34px;width:38px;border:0;border-radius:8px;background:#251832;color:#d8c1ff;font-size:17px;cursor:pointer}
+.avatars{display:flex;gap:10px;flex-wrap:wrap}.avatar{width:53px;height:53px;border:1px solid #49365e;background:#100b18;border-radius:14px;font-size:28px;cursor:pointer}.avatar.selected{border:2px solid var(--purple);background:#321b4b;box-shadow:0 0 16px #9b5cff55}
+.terms{display:flex;gap:10px;align-items:flex-start;margin:18px 0;color:#c2b7ce;font-size:12px;line-height:1.5}.terms input{width:17px;height:17px;flex:0 0 17px;margin:1px 0;accent-color:var(--purple)}a{color:#c9a6ff;text-decoration:none}a:hover{text-decoration:underline}
+.primary,.google{width:100%;height:49px;border-radius:12px;font-weight:850;font-size:14px;cursor:pointer}.primary{border:0;color:white;background:linear-gradient(100deg,#7134ca,#a65cff);box-shadow:0 8px 24px #873ee744}.google{margin-top:11px;background:#f8f5ff;color:#21152e;border:0}.google b{font-size:17px;margin-right:8px}.switch{text-align:center;color:var(--muted);font-size:13px;margin:19px 0 0}.notice{display:none;margin-top:14px;padding:12px;border:1px solid #7651a0;background:#28183a;border-radius:10px;color:#e8d9ff;font-size:12px;line-height:1.5}.fine{text-align:center;color:#796e86;font-size:11px;line-height:1.6;margin:16px 10px 0}.hidden{display:none!important}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:390px){.card{padding:19px}.row{grid-template-columns:1fr}}
+</style></head>
+<body><main class="wrap">
+<header class="brand"><div class="mascot" aria-label="Mascote panda">🐼</div><h1>PANDA <span>WORLD POINTS</span></h1><p>JOGUE • EVOLUA • COMPITA</p></header>
+<section class="card" id="register">
+<div class="eyebrow">COMECE SUA JORNADA</div><h2>Criar sua conta</h2><p class="sub">Entre no mundo Panda e escolha como quer ser conhecido.</p>
+<form id="signup" novalidate>
+<label for="username">Nome de usuário</label><input id="username" name="username" autocomplete="nickname" minlength="3" maxlength="18" placeholder="Seu apelido no ranking" required>
+<label for="email">E-mail</label><input id="email" name="email" type="email" autocomplete="email" placeholder="voce@email.com" required>
+<div class="row"><div><label for="password">Senha</label><div class="pw"><input id="password" type="password" autocomplete="new-password" placeholder="Mínimo 8 caracteres" required><button class="eye" type="button" data-eye="password" aria-label="Mostrar senha">◉</button></div></div><div><label for="confirm">Confirmar senha</label><div class="pw"><input id="confirm" type="password" autocomplete="new-password" placeholder="Repita a senha" required><button class="eye" type="button" data-eye="confirm" aria-label="Mostrar confirmação">◉</button></div></div></div>
+<label for="birth">Data de nascimento</label><input id="birth" type="date" required>
+<label>Escolha seu avatar</label><div class="avatars"><button type="button" class="avatar selected" data-avatar="🐼" aria-label="Panda clássico">🐼</button><button type="button" class="avatar" data-avatar="🥷" aria-label="Panda ninja">🥷</button><button type="button" class="avatar" data-avatar="🐼💜" aria-label="Panda roxo">🐼</button><button type="button" class="avatar" data-avatar="🎋" aria-label="Panda bambu">🎋</button></div>
+<label class="terms"><input id="terms" type="checkbox" required><span>Aceito os <a href="#" id="termsLink">termos</a> e as regras do jogo. Entendo que os pontos são virtuais, gratuitos e não podem ser comprados ou convertidos em dinheiro.</span></label>
+<button class="primary" type="submit">CRIAR CONTA</button><button class="google" type="button" id="google"><b>G</b> Entrar com Google</button>
+</form><div class="notice" id="notice" role="status"></div><p class="switch">Já tenho conta — <a href="#" id="toLogin">Entrar</a></p>
+</section>
+<section class="card hidden" id="login"><div class="eyebrow">BEM-VINDO DE VOLTA</div><h2>Entrar</h2><p class="sub">Continue sua jornada no Panda World.</p><form id="loginForm"><label for="loginEmail">E-mail</label><input id="loginEmail" type="email" autocomplete="email" required><label for="loginPassword">Senha</label><div class="pw"><input id="loginPassword" type="password" autocomplete="current-password" required><button class="eye" type="button" data-eye="loginPassword">◉</button></div><p class="switch" style="text-align:right;margin:12px 0"><a href="#" id="forgot">Esqueci minha senha</a></p><button class="primary" type="submit">ENTRAR</button></form><div class="notice" id="loginNotice"></div><p class="switch">Ainda não tem conta? <a href="#" id="toRegister">Criar conta</a></p></section>
+<p class="fine">PANDA WORLD POINTS · Uma experiência de minijogos e pontos virtuais.<br>Não solicite nem compartilhe dados financeiros.</p>
 </main>
-</body>
-</html>
+<script>
+const $=s=>document.querySelector(s);let chosenAvatar='🐼';
+document.querySelectorAll('[data-eye]').forEach(b=>b.addEventListener('click',()=>{const i=document.getElementById(b.dataset.eye);i.type=i.type==='password'?'text':'password';b.textContent=i.type==='password'?'◉':'◎'}));
+document.querySelectorAll('[data-avatar]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-avatar]').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');chosenAvatar=b.dataset.avatar}));
+function showNotice(el,msg){el.textContent=msg;el.style.display='block'}
+function switchTo(which){$('#register').classList.toggle('hidden',which!=='register');$('#login').classList.toggle('hidden',which!=='login')}
+$('#toLogin').onclick=e=>{e.preventDefault();switchTo('login')};$('#toRegister').onclick=e=>{e.preventDefault();switchTo('register')};
+$('#signup').addEventListener('submit',e=>{e.preventDefault();const u=$('#username').value.trim(),email=$('#email').value.trim(),p=$('#password').value,c=$('#confirm').value,birth=$('#birth').value;
+if(u.length<3)return showNotice($('#notice'),'O nome de usuário precisa ter pelo menos 3 caracteres.');
+if(!/^[a-zA-Z0-9_]+$/.test(u))return showNotice($('#notice'),'Use apenas letras, números e underline no nome de usuário.');
+if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return showNotice($('#notice'),'Digite um e-mail válido.');
+if(p.length<8||!/[A-Za-zÀ-ÿ]/.test(p)||!/[0-9]/.test(p))return showNotice($('#notice'),'A senha precisa ter pelo menos 8 caracteres, uma letra e um número.');
+if(p!==c)return showNotice($('#notice'),'As senhas não coincidem.');
+if(!birth)return showNotice($('#notice'),'Informe sua data de nascimento.');
+if(new Date(birth)>new Date())return showNotice($('#notice'),'Confira a data de nascimento.');
+if(!$('#terms').checked)return showNotice($('#notice'),'Você precisa aceitar os termos para continuar.');
+showNotice($('#notice'),'A tela está pronta. A próxima etapa é conectar o Supabase para verificar o apelido, criar a conta com segurança e enviar o e-mail de confirmação. Nenhuma senha foi armazenada.');
+});
+$('#google').onclick=()=>showNotice($('#notice'),'O acesso Google será ativado na integração de autenticação do Supabase.');
+$('#loginForm').onsubmit=e=>{e.preventDefault();showNotice($('#loginNotice'),'O login será ativado quando a autenticação do Supabase estiver conectada.')};
+$('#forgot').onclick=e=>{e.preventDefault();showNotice($('#loginNotice'),'A recuperação por e-mail será ativada na integração do Supabase.')};
+$('#termsLink').onclick=e=>{e.preventDefault();showNotice($('#notice'),'Regras: respeito entre jogadores; nada de dinheiro real; pontos virtuais sem compra, saque ou conversão; pontuação obtida em atividades de jogo.')};
+</script></body></html>
