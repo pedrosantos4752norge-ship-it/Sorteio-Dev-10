@@ -23,34 +23,88 @@ label{display:block;font-size:12px;font-weight:700;margin:15px 0 7px;color:#e9e1
 <label for="email">E-mail</label><input id="email" name="email" type="email" autocomplete="email" placeholder="voce@email.com" required>
 <div class="row"><div><label for="password">Senha</label><div class="pw"><input id="password" type="password" autocomplete="new-password" placeholder="Mínimo 8 caracteres" required><button class="eye" type="button" data-eye="password" aria-label="Mostrar senha">◉</button></div></div><div><label for="confirm">Confirmar senha</label><div class="pw"><input id="confirm" type="password" autocomplete="new-password" placeholder="Repita a senha" required><button class="eye" type="button" data-eye="confirm" aria-label="Mostrar confirmação">◉</button></div></div></div>
 <label for="birth">Data de nascimento</label><input id="birth" type="date" required>
-<label>Escolha seu avatar</label><div class="avatars"><button type="button" class="avatar selected" data-avatar="🐼" aria-label="Panda clássico">🐼</button><button type="button" class="avatar" data-avatar="🥷" aria-label="Panda ninja">🥷</button><button type="button" class="avatar" data-avatar="🐼💜" aria-label="Panda roxo">🐼</button><button type="button" class="avatar" data-avatar="🎋" aria-label="Panda bambu">🎋</button></div>
+<label>Escolha seu avatar</label><div class="avatars"><button type="button" class="avatar selected" data-avatar="panda-classic" aria-label="Panda clássico">🐼</button><button type="button" class="avatar" data-avatar="panda-ninja" aria-label="Panda ninja">🥷</button><button type="button" class="avatar" data-avatar="panda-samurai" aria-label="Panda samurai">🎎</button><button type="button" class="avatar" data-avatar="panda-cyber" aria-label="Panda cyber">🤖</button><button type="button" class="avatar" data-avatar="panda-golden" aria-label="Panda dourado">✨</button></div>
 <label class="terms"><input id="terms" type="checkbox" required><span>Aceito os <a href="#" id="termsLink">termos</a> e as regras do jogo. Entendo que os pontos são virtuais, gratuitos e não podem ser comprados ou convertidos em dinheiro.</span></label>
 <button class="primary" type="submit">CRIAR CONTA</button><button class="google" type="button" id="google"><b>G</b> Entrar com Google</button>
 </form><div class="notice" id="notice" role="status"></div><p class="switch">Já tenho conta — <a href="#" id="toLogin">Entrar</a></p>
 </section>
 <section class="card hidden" id="login"><div class="eyebrow">BEM-VINDO DE VOLTA</div><h2>Entrar</h2><p class="sub">Continue sua jornada no Panda World.</p><form id="loginForm"><label for="loginEmail">E-mail</label><input id="loginEmail" type="email" autocomplete="email" required><label for="loginPassword">Senha</label><div class="pw"><input id="loginPassword" type="password" autocomplete="current-password" required><button class="eye" type="button" data-eye="loginPassword">◉</button></div><p class="switch" style="text-align:right;margin:12px 0"><a href="#" id="forgot">Esqueci minha senha</a></p><button class="primary" type="submit">ENTRAR</button></form><div class="notice" id="loginNotice"></div><p class="switch">Ainda não tem conta? <a href="#" id="toRegister">Criar conta</a></p></section>
+<section class="card hidden" id="profileSetup"><div class="eyebrow">ÚLTIMO PASSO</div><h2>Monte seu perfil</h2><p class="sub">Escolha seu apelido e avatar para entrar no ranking.</p><form id="profileSetupForm"><label for="setupUsername">Nome de usuário</label><input id="setupUsername" minlength="3" maxlength="20" autocomplete="nickname" placeholder="Seu apelido no ranking" required><label for="setupBirth">Data de nascimento</label><input id="setupBirth" type="date" required><label for="setupAvatar">Avatar</label><select id="setupAvatar" style="width:100%;height:46px;border-radius:11px;border:1px solid #3a2b4d;background:#0d0914;color:white;padding:0 13px"><option value="panda-classic">🐼 Panda clássico</option><option value="panda-ninja">🥷 Panda ninja</option><option value="panda-samurai">🎎 Panda samurai</option><option value="panda-cyber">🤖 Panda cyber</option><option value="panda-golden">✨ Panda dourado</option></select><button class="primary" style="margin-top:20px" type="submit">SALVAR PERFIL</button></form><div class="notice" id="setupNotice"></div></section>
 <p class="fine">PANDA WORLD POINTS · Uma experiência de minijogos e pontos virtuais.<br>Não solicite nem compartilhe dados financeiros.</p>
 </main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const $=s=>document.querySelector(s);let chosenAvatar='🐼';
+const $=s=>document.querySelector(s);
+const SUPABASE_URL='https://fehiontxsjnzzvagyhim.supabase.co';
+const SUPABASE_KEY='sb_publishable_vmrYr8FG_RirGq9N5WoD0A_5lgC5FqD';
+const supabase=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+let chosenAvatar='panda-classic';
 document.querySelectorAll('[data-eye]').forEach(b=>b.addEventListener('click',()=>{const i=document.getElementById(b.dataset.eye);i.type=i.type==='password'?'text':'password';b.textContent=i.type==='password'?'◉':'◎'}));
 document.querySelectorAll('[data-avatar]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-avatar]').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');chosenAvatar=b.dataset.avatar}));
 function showNotice(el,msg){el.textContent=msg;el.style.display='block'}
-function switchTo(which){$('#register').classList.toggle('hidden',which!=='register');$('#login').classList.toggle('hidden',which!=='login')}
-$('#toLogin').onclick=e=>{e.preventDefault();switchTo('login')};$('#toRegister').onclick=e=>{e.preventDefault();switchTo('register')};
-$('#signup').addEventListener('submit',e=>{e.preventDefault();const u=$('#username').value.trim(),email=$('#email').value.trim(),p=$('#password').value,c=$('#confirm').value,birth=$('#birth').value;
-if(u.length<3)return showNotice($('#notice'),'O nome de usuário precisa ter pelo menos 3 caracteres.');
-if(!/^[a-zA-Z0-9_]+$/.test(u))return showNotice($('#notice'),'Use apenas letras, números e underline no nome de usuário.');
-if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return showNotice($('#notice'),'Digite um e-mail válido.');
-if(p.length<8||!/[A-Za-zÀ-ÿ]/.test(p)||!/[0-9]/.test(p))return showNotice($('#notice'),'A senha precisa ter pelo menos 8 caracteres, uma letra e um número.');
-if(p!==c)return showNotice($('#notice'),'As senhas não coincidem.');
-if(!birth)return showNotice($('#notice'),'Informe sua data de nascimento.');
-if(new Date(birth)>new Date())return showNotice($('#notice'),'Confira a data de nascimento.');
-if(!$('#terms').checked)return showNotice($('#notice'),'Você precisa aceitar os termos para continuar.');
-showNotice($('#notice'),'A tela está pronta. A próxima etapa é conectar o Supabase para verificar o apelido, criar a conta com segurança e enviar o e-mail de confirmação. Nenhuma senha foi armazenada.');
+function switchTo(which){$('#register').classList.toggle('hidden',which!=='register');$('#login').classList.toggle('hidden',which!=='login');$('#profileSetup').classList.add('hidden')}
+function showSetup(){ $('#register').classList.add('hidden');$('#login').classList.add('hidden');$('#profileSetup').classList.remove('hidden') }
+function validUsername(u){return /^[A-Za-z0-9_]{3,20}$/.test(u)}
+function friendlyError(error){
+ const m=(error?.message||'').toLowerCase();
+ if(m.includes('player_profiles_username_normalized_unique')||m.includes('duplicate key'))return 'Esse nome de usuário já está em uso. Escolha outro.';
+ if(m.includes('invalid login credentials'))return 'E-mail ou senha incorretos.';
+ if(m.includes('email not confirmed'))return 'Confirme seu e-mail antes de entrar. Confira sua caixa de entrada.';
+ return error?.message||'Não foi possível concluir. Tente novamente.';
+}
+async function checkCurrentProfile(){
+ const {data:{user}}=await supabase.auth.getUser();
+ if(!user)return;
+ const {data,error}=await supabase.from('player_profiles').select('user_id,username,avatar_key,panda_points').eq('user_id',user.id).maybeSingle();
+ if(error){showNotice($('#loginNotice'),friendlyError(error));return}
+ if(!data){showSetup();return}
+ showNotice($('#loginNotice'),'Login realizado. Bem-vindo de volta, '+data.username+'! 🐼');
+}
+$('#toLogin').onclick=e=>{e.preventDefault();switchTo('login')};
+$('#toRegister').onclick=e=>{e.preventDefault();switchTo('register')};
+$('#signup').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const u=$('#username').value.trim(),email=$('#email').value.trim(),p=$('#password').value,c=$('#confirm').value,birth=$('#birth').value;
+ if(!validUsername(u))return showNotice($('#notice'),'Use de 3 a 20 caracteres: letras, números ou underline.');
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return showNotice($('#notice'),'Digite um e-mail válido.');
+ if(p.length<8||!/[A-Za-zÀ-ÿ]/.test(p)||!/[0-9]/.test(p))return showNotice($('#notice'),'A senha precisa ter pelo menos 8 caracteres, uma letra e um número.');
+ if(p!==c)return showNotice($('#notice'),'As senhas não coincidem.');
+ if(!birth||new Date(birth+'T00:00:00')>new Date())return showNotice($('#notice'),'Confira a data de nascimento.');
+ if(!$('#terms').checked)return showNotice($('#notice'),'Você precisa aceitar os termos para continuar.');
+ const btn=$('#signup .primary');btn.disabled=true;btn.textContent='CRIANDO CONTA...';
+ const {data,error}=await supabase.auth.signUp({email,password:p,options:{data:{username:u,birth_date:birth,avatar_key:chosenAvatar}}});
+ btn.disabled=false;btn.textContent='CRIAR CONTA';
+ if(error)return showNotice($('#notice'),friendlyError(error));
+ if(data.session){showNotice($('#notice'),'Conta criada! Seu perfil está pronto.');}
+ else showNotice($('#notice'),'Cadastro iniciado! Enviamos um e-mail de confirmação para '+email+'. Confirme o endereço para liberar o acesso.');
 });
-$('#google').onclick=()=>showNotice($('#notice'),'O acesso Google será ativado na integração de autenticação do Supabase.');
-$('#loginForm').onsubmit=e=>{e.preventDefault();showNotice($('#loginNotice'),'O login será ativado quando a autenticação do Supabase estiver conectada.')};
-$('#forgot').onclick=e=>{e.preventDefault();showNotice($('#loginNotice'),'A recuperação por e-mail será ativada na integração do Supabase.')};
+$('#google').onclick=async()=>{
+ const {error}=await supabase.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});
+ if(error)showNotice($('#notice'),friendlyError(error));
+};
+$('#loginForm').onsubmit=async e=>{
+ e.preventDefault();const btn=$('#loginForm .primary');btn.disabled=true;btn.textContent='ENTRANDO...';
+ const {error}=await supabase.auth.signInWithPassword({email:$('#loginEmail').value.trim(),password:$('#loginPassword').value});
+ btn.disabled=false;btn.textContent='ENTRAR';
+ if(error)return showNotice($('#loginNotice'),friendlyError(error));
+ await checkCurrentProfile();
+};
+$('#forgot').onclick=async e=>{
+ e.preventDefault();const email=$('#loginEmail').value.trim();
+ if(!email)return showNotice($('#loginNotice'),'Digite seu e-mail acima para receber o link de recuperação.');
+ const {error}=await supabase.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});
+ showNotice($('#loginNotice'),error?friendlyError(error):'Se esse e-mail estiver cadastrado, você receberá as instruções de recuperação.');
+};
+$('#profileSetupForm').onsubmit=async e=>{
+ e.preventDefault();const {data:{user}}=await supabase.auth.getUser();if(!user)return showNotice($('#setupNotice'),'Sua sessão expirou. Entre novamente.');
+ const username=$('#setupUsername').value.trim(),birth=$('#setupBirth').value,avatar_key=$('#setupAvatar').value;
+ if(!validUsername(username))return showNotice($('#setupNotice'),'Use de 3 a 20 caracteres: letras, números ou underline.');
+ if(!birth||new Date(birth+'T00:00:00')>new Date())return showNotice($('#setupNotice'),'Confira a data de nascimento.');
+ const {error}=await supabase.from('player_profiles').insert({user_id:user.id,username,birth_date:birth,avatar_key});
+ if(error)return showNotice($('#setupNotice'),friendlyError(error));
+ showNotice($('#setupNotice'),'Perfil criado! Sua jornada começou. 🐼');
+};
 $('#termsLink').onclick=e=>{e.preventDefault();showNotice($('#notice'),'Regras: respeito entre jogadores; nada de dinheiro real; pontos virtuais sem compra, saque ou conversão; pontuação obtida em atividades de jogo.')};
+supabase.auth.onAuthStateChange((event,session)=>{if(session&&event==='SIGNED_IN')setTimeout(checkCurrentProfile,0)});
+(async()=>{const {data:{session}}=await supabase.auth.getSession();if(session)await checkCurrentProfile()})();
 </script></body></html>
