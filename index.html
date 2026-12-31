@@ -13,7 +13,8 @@ label{display:block;font-size:12px;font-weight:700;margin:15px 0 7px;color:#e9e1
 .avatars{display:flex;gap:10px;flex-wrap:wrap}.avatar{width:53px;height:53px;border:1px solid #49365e;background:#100b18;border-radius:14px;font-size:28px;cursor:pointer}.avatar.selected{border:2px solid var(--purple);background:#321b4b;box-shadow:0 0 16px #9b5cff55}
 .terms{display:flex;gap:10px;align-items:flex-start;margin:18px 0;color:#c2b7ce;font-size:12px;line-height:1.5}.terms input{width:17px;height:17px;flex:0 0 17px;margin:1px 0;accent-color:var(--purple)}a{color:#c9a6ff;text-decoration:none}a:hover{text-decoration:underline}
 .primary,.google{width:100%;height:49px;border-radius:12px;font-weight:850;font-size:14px;cursor:pointer}.primary{border:0;color:white;background:linear-gradient(100deg,#7134ca,#a65cff);box-shadow:0 8px 24px #873ee744}.google{margin-top:11px;background:#f8f5ff;color:#21152e;border:0}.google b{font-size:17px;margin-right:8px}.switch{text-align:center;color:var(--muted);font-size:13px;margin:19px 0 0}.notice{display:none;margin-top:14px;padding:12px;border:1px solid #7651a0;background:#28183a;border-radius:10px;color:#e8d9ff;font-size:12px;line-height:1.5}.fine{text-align:center;color:#796e86;font-size:11px;line-height:1.6;margin:16px 10px 0}.hidden{display:none!important}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:390px){.card{padding:19px}.row{grid-template-columns:1fr}}
-</style></head>
+
+.dashboard{display:none;width:100%;max-width:980px;margin:0 auto}.dash-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}.dash-brand{font-weight:900;letter-spacing:1px}.dash-brand span{color:var(--light)}.logout{border:1px solid #49365e;background:#1b1228;color:#e9dcff;border-radius:10px;padding:10px 14px;font-weight:700;cursor:pointer}.welcome{background:linear-gradient(120deg,#28143d,#171020 70%);border:1px solid #573579;border-radius:20px;padding:22px;display:flex;align-items:center;gap:18px;box-shadow:0 15px 45px #0005}.dash-avatar{width:76px;height:76px;flex:0 0 76px;border-radius:22px;background:#100b18;border:1px solid #a66aff88;display:grid;place-items:center;font-size:43px}.welcome h2{margin:0 0 5px;font-size:clamp(20px,4vw,27px)}.welcome p{margin:0;color:var(--muted);font-size:13px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}.stat{background:#171020;border:1px solid var(--line);border-radius:15px;padding:16px}.stat small{color:var(--muted);font-size:11px}.stat strong{display:block;font-size:23px;margin-top:6px;color:#eadcff}.dash-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:14px}.dash-panel{background:#171020;border:1px solid var(--line);border-radius:17px;padding:18px}.dash-panel h3{margin:0 0 13px}.game-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.game-card{background:#100b18;border:1px solid #39264d;border-radius:13px;padding:14px;min-height:100px}.game-card b{display:block;margin:6px 0}.game-card small{color:var(--muted)}.dash-action{margin-top:13px;width:100%;padding:13px;border:0;border-radius:11px;background:linear-gradient(100deg,#7134ca,#a65cff);color:white;font-weight:850;cursor:pointer}.rank-empty{padding:18px;border:1px dashed #59416f;border-radius:12px;color:var(--muted);font-size:13px;line-height:1.6}.profile-line{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #302044;font-size:13px}.profile-line span{color:var(--muted)}.dash-notice{display:none;margin-top:12px;padding:12px;border:1px solid #7651a0;background:#28183a;border-radius:10px;color:#e8d9ff;font-size:12px}.navtabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.navtabs button{background:#171020;border:1px solid #39264d;color:#d8c1ff;border-radius:10px;padding:10px 14px;cursor:pointer}.navtabs button.active{background:#382052;border-color:#a66aff}.dash-section{display:none}.dash-section.active{display:block}@media(max-width:650px){.dash-grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.stats .stat:last-child{grid-column:1/-1}.welcome{padding:17px}.dash-avatar{width:62px;height:62px;flex-basis:62px;font-size:35px}}</style></head>
 <body><main class="wrap">
 <header class="brand"><div class="mascot" aria-label="Mascote panda">🐼</div><h1>PANDA <span>WORLD POINTS</span></h1><p>JOGUE • EVOLUA • COMPITA</p></header>
 <section class="card" id="register">
@@ -30,6 +31,20 @@ label{display:block;font-size:12px;font-weight:700;margin:15px 0 7px;color:#e9e1
 </section>
 <section class="card hidden" id="login"><div class="eyebrow">BEM-VINDO DE VOLTA</div><h2>Entrar</h2><p class="sub">Continue sua jornada no Panda World.</p><form id="loginForm"><label for="loginEmail">E-mail</label><input id="loginEmail" type="email" autocomplete="email" required><label for="loginPassword">Senha</label><div class="pw"><input id="loginPassword" type="password" autocomplete="current-password" required><button class="eye" type="button" data-eye="loginPassword">◉</button></div><p class="switch" style="text-align:right;margin:12px 0"><a href="#" id="forgot">Esqueci minha senha</a></p><button class="primary" type="submit">ENTRAR</button></form><div class="notice" id="loginNotice"></div><p class="switch">Ainda não tem conta? <a href="#" id="toRegister">Criar conta</a></p></section>
 <section class="card hidden" id="profileSetup"><div class="eyebrow">ÚLTIMO PASSO</div><h2>Monte seu perfil</h2><p class="sub">Escolha seu apelido e avatar para entrar no ranking.</p><form id="profileSetupForm"><label for="setupUsername">Nome de usuário</label><input id="setupUsername" minlength="3" maxlength="20" autocomplete="nickname" placeholder="Seu apelido no ranking" required><label for="setupBirth">Data de nascimento</label><input id="setupBirth" type="date" required><label for="setupAvatar">Avatar</label><select id="setupAvatar" style="width:100%;height:46px;border-radius:11px;border:1px solid #3a2b4d;background:#0d0914;color:white;padding:0 13px"><option value="panda-classic">🐼 Panda clássico</option><option value="panda-ninja">🥷 Panda ninja</option><option value="panda-samurai">🎎 Panda samurai</option><option value="panda-cyber">🤖 Panda cyber</option><option value="panda-golden">✨ Panda dourado</option></select><button class="primary" style="margin-top:20px" type="submit">SALVAR PERFIL</button></form><div class="notice" id="setupNotice"></div></section>
+
+<section class="dashboard" id="dashboard">
+ <div class="dash-top"><div class="dash-brand">🐼 PANDA <span>WORLD POINTS</span></div><button class="logout" id="logout">Sair da conta</button></div>
+ <div class="welcome"><div class="dash-avatar" id="dashAvatar">🐼</div><div><h2>Olá, <span id="dashUsername">jogador</span>!</h2><p>Seu próximo desafio começa agora. 🥋</p></div></div>
+ <nav class="navtabs"><button class="active" data-tab="homeTab">Início</button><button data-tab="gamesTab">Minigames</button><button data-tab="rankingTab">Ranking</button><button data-tab="profileTab">Meu perfil</button></nav>
+ <div class="dash-section active" id="homeTab">
+  <div class="stats"><div class="stat"><small>SEUS PANDA POINTS</small><strong id="dashPoints">0 PP</strong></div><div class="stat"><small>NÍVEL</small><strong>Aprendiz</strong></div><div class="stat"><small>PARTIDAS</small><strong id="dashMatches">0</strong></div></div>
+  <div class="dash-grid"><div class="dash-panel"><h3>🎮 Área de jogos</h3><div class="game-cards"><div class="game-card">⚡<b>Reflexo Ninja</b><small>Teste sua velocidade.</small></div><div class="game-card">🧠<b>Memória Panda</b><small>Treine sua memória.</small></div><div class="game-card">📚<b>Quiz Mestre</b><small>Responda desafios.</small></div><div class="game-card">🐾<b>Salto Panda</b><small>Supere obstáculos.</small></div></div><button class="dash-action" data-open-games>VER MINIGAMES</button></div>
+  <div class="dash-panel"><h3>🏆 Ranking</h3><div class="rank-empty">O ranking será ativado quando a primeira versão dos minigames e a pontuação estiverem prontas. Seus pontos serão contabilizados pelo servidor.</div></div></div>
+ </div>
+ <div class="dash-section" id="gamesTab"><div class="dash-panel"><h3>🎮 Minigames</h3><p class="sub">A área está preparada. Os jogos serão liberados depois da validação do cadastro e do sistema de pontuação.</p><div class="game-cards"><div class="game-card">⚡<b>Reflexo Ninja</b><small>Em desenvolvimento</small></div><div class="game-card">🧠<b>Memória Panda</b><small>Em desenvolvimento</small></div><div class="game-card">📚<b>Quiz Mestre</b><small>Em desenvolvimento</small></div><div class="game-card">🐾<b>Salto Panda</b><small>Em desenvolvimento</small></div></div></div></div>
+ <div class="dash-section" id="rankingTab"><div class="dash-panel"><h3>🏆 Ranking mundial</h3><div class="rank-empty">O ranking ainda não está ativo. Primeiro vamos validar as contas e implementar pontuação segura para todos os jogadores.</div></div></div>
+ <div class="dash-section" id="profileTab"><div class="dash-panel"><h3>👤 Meu perfil</h3><div class="profile-line"><span>Usuário</span><b id="profileUsername">-</b></div><div class="profile-line"><span>E-mail</span><b id="profileEmail">-</b></div><div class="profile-line"><span>Avatar</span><b id="profileAvatarName">Panda clássico</b></div><div class="profile-line"><span>Panda Points</span><b id="profilePoints">0 PP</b></div><div class="dash-notice" id="dashNotice"></div></div></div>
+</section>
 <p class="fine">PANDA WORLD POINTS · Uma experiência de minijogos e pontos virtuais.<br>Não solicite nem compartilhe dados financeiros.</p>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -38,6 +53,16 @@ const $=s=>document.querySelector(s);
 const SUPABASE_URL='https://fehiontxsjnzzvagyhim.supabase.co';
 const SUPABASE_KEY='sb_publishable_vmrYr8FG_RirGq9N5WoD0A_5lgC5FqD';
 const supabase=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const avatarMap={'panda-classic':'🐼','panda-ninja':'🥷','panda-samurai':'🎎','panda-cyber':'🤖','panda-golden':'✨'};
+const avatarNames={'panda-classic':'Panda clássico','panda-ninja':'Panda ninja','panda-samurai':'Panda samurai','panda-cyber':'Panda cyber','panda-golden':'Panda dourado'};
+function showDashboard(profile,user){
+ $('#register').classList.add('hidden');$('#login').classList.add('hidden');$('#profileSetup').classList.add('hidden');$('#dashboard').style.display='block';
+ const av=avatarMap[profile.avatar_key]||'🐼', points=Number(profile.panda_points||0);
+ $('#dashAvatar').textContent=av;$('#dashUsername').textContent=profile.username;$('#dashPoints').textContent=points.toLocaleString('pt-BR')+' PP';$('#profileUsername').textContent=profile.username;$('#profileEmail').textContent=user.email||'Não informado';$('#profileAvatarName').textContent=avatarNames[profile.avatar_key]||'Panda clássico';$('#profilePoints').textContent=points.toLocaleString('pt-BR')+' PP';
+}
+document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.dash-section').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab))}));
+document.querySelector('[data-open-games]').onclick=()=>document.querySelector('[data-tab="gamesTab"]').click();
+$('#logout').onclick=async()=>{const {error}=await supabase.auth.signOut();if(error)return showNotice($('#dashNotice'),friendlyError(error));$('#dashboard').style.display='none';switchTo('login')};
 let chosenAvatar='panda-classic';
 document.querySelectorAll('[data-eye]').forEach(b=>b.addEventListener('click',()=>{const i=document.getElementById(b.dataset.eye);i.type=i.type==='password'?'text':'password';b.textContent=i.type==='password'?'◉':'◎'}));
 document.querySelectorAll('[data-avatar]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-avatar]').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');chosenAvatar=b.dataset.avatar}));
@@ -58,7 +83,7 @@ async function checkCurrentProfile(){
  const {data,error}=await supabase.from('player_profiles').select('user_id,username,avatar_key,panda_points').eq('user_id',user.id).maybeSingle();
  if(error){showNotice($('#loginNotice'),friendlyError(error));return}
  if(!data){showSetup();return}
- showNotice($('#loginNotice'),'Login realizado. Bem-vindo de volta, '+data.username+'! 🐼');
+ showDashboard(data,user);
 }
 $('#toLogin').onclick=e=>{e.preventDefault();switchTo('login')};
 $('#toRegister').onclick=e=>{e.preventDefault();switchTo('register')};
@@ -75,7 +100,7 @@ $('#signup').addEventListener('submit',async e=>{
  const {data,error}=await supabase.auth.signUp({email,password:p,options:{data:{username:u,birth_date:birth,avatar_key:chosenAvatar}}});
  btn.disabled=false;btn.textContent='CRIAR CONTA';
  if(error)return showNotice($('#notice'),friendlyError(error));
- if(data.session){showNotice($('#notice'),'Conta criada! Seu perfil está pronto.');}
+ if(data.session){await checkCurrentProfile();}
  else showNotice($('#notice'),'Cadastro iniciado! Enviamos um e-mail de confirmação para '+email+'. Confirme o endereço para liberar o acesso.');
 });
 $('#google').onclick=async()=>{
@@ -102,9 +127,9 @@ $('#profileSetupForm').onsubmit=async e=>{
  if(!birth||new Date(birth+'T00:00:00')>new Date())return showNotice($('#setupNotice'),'Confira a data de nascimento.');
  const {error}=await supabase.from('player_profiles').insert({user_id:user.id,username,birth_date:birth,avatar_key});
  if(error)return showNotice($('#setupNotice'),friendlyError(error));
- showNotice($('#setupNotice'),'Perfil criado! Sua jornada começou. 🐼');
+ await checkCurrentProfile();
 };
 $('#termsLink').onclick=e=>{e.preventDefault();showNotice($('#notice'),'Regras: respeito entre jogadores; nada de dinheiro real; pontos virtuais sem compra, saque ou conversão; pontuação obtida em atividades de jogo.')};
-supabase.auth.onAuthStateChange((event,session)=>{if(session&&event==='SIGNED_IN')setTimeout(checkCurrentProfile,0)});
+supabase.auth.onAuthStateChange((event,session)=>{if(session&&event==='SIGNED_IN')setTimeout(checkCurrentProfile,0);if(event==='SIGNED_OUT'){$('#dashboard').style.display='none';switchTo('login')}});
 (async()=>{const {data:{session}}=await supabase.auth.getSession();if(session)await checkCurrentProfile()})();
 </script></body></html>
